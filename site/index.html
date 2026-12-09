@@ -1,0 +1,10 @@
+<!doctype html>
+<html><body>
+  <h1>Gated release demo</h1>
+  <p>Release: <code id="sha">local</code></p>
+  <script type="module">
+    fetch("version.txt")
+      .then((r) => (r.ok ? r.text() : "local"))
+      .then((t) => (document.getElementById("sha").textContent = t.trim()));
+  </script>
+</body></html>
